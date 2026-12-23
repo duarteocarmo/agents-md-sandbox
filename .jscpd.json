@@ -1,0 +1,16 @@
+{
+  "ignore": [
+    "**/.venv/**",
+    "**/__pycache__/**",
+    "**/.pytest_cache/**",
+    "**/.ruff_cache/**",
+    "**/.rumdl_cache/**",
+    "**/configs/**",
+    "**/prompts/**",
+    "**/results/**",
+    "**/uv.lock"
+  ],
+  "reporters": ["console"],
+  "silent": true,
+  "threshold": 0
+}

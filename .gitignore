@@ -1,0 +1,10 @@
+.venv/
+.env
+.envrc
+__pycache__/
+.ruff_cache/
+.pytest_cache/
+.rumdl_cache/
+logs/
+results/*
+!results/.gitkeep

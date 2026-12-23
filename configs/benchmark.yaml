@@ -1,0 +1,12 @@
+benchmark_name: terminal-bench-2
+terminal_bench_ref: sha256:c6fc2e2382c1dbae99b2d5ecd2f4f4a60c3c01e0d84642d69b4afd92e99d078b
+pi_version: 1.4.0
+sandbox_env_name: modal
+default_model: glm-5.3-flash
+default_condition: baseline
+max_samples: 32
+model_attempt_timeout: 600
+retry_on_error: 1
+fail_on_error: false
+display: plain
+results_dir: results

@@ -1,0 +1,95 @@
+[project]
+name = "agents-md-analysis"
+version = "0.1.0"
+description = "Terminal-Bench 2.0 with the Pi agent on Modal sandboxes"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "inspect-harbor>=1.0",
+    "inspect-sandboxes>=0.6.1",
+    "inspect-swe",
+    "modal>=1.5,<1.6",
+    "openai>=3.37.0",
+    "pydantic>=2.12.0",
+    "pyyaml>=6.0.2",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.1,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.0",
+    "ruff>=0.17.0",
+    "rumdl>=0.3.7",
+    "ty>=0.0.70",
+    "vulture>=2.14,<3",
+    "yamllint>=1.38.0",
+]
+
+[tool.uv]
+exclude-newer = "2 weeks"
+
+[tool.uv.sources]
+inspect-swe = { git = "https://github.com/duarteocarmo/inspect_swe.git", rev = "a6b8b1657d7ff0ee17fe78cb440a40dde14033d4" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "scripts", "tests"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = ["COM812", "CPY001", "D100", "D104"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*.py" = ["S101"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ty.environment]
+root = [".", "src"]
+
+[tool.ty.src]
+include = ["src", "scripts", "tests"]
+
+[tool.ty.rules]
+all = "error"
+
+[tool.vulture]
+paths = ["src", "scripts", "tests"]
+min_confidence = 60
+ignore_names = ["cpus", "mem_limit"]
+
+[tool.rumdl.global]
+enable = ["ALL"]
+
+[tool.rumdl.MD013]
+line-length = 88
+code-blocks = false
+tables = false
+reflow = true
+
+[tool.rumdl.MD063]
+style = "sentence-case"
+ignore-words = [
+    "AGENTS.md",
+    "agents-md-analysis",
+    "Makefile",
+    "Markdown",
+    "Modal",
+    "OpenRouter",
+    "Pi",
+    "Python",
+    "Ruff",
+    "SKILL.md",
+    "Terminal-Bench",
+    "Ty",
+    "Vulture",
+    "YAML",
+]

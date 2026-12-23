@@ -1,0 +1,11 @@
+glm-5.3-flash:
+  name: openrouter/z-ai/glm-5.3-flash
+  provider: z-ai
+  allow_fallbacks: false
+  max_context_size: null
+
+deepseek-v4.1-flash:
+  name: openrouter/deepseek/deepseek-v4.1-flash-1017
+  provider: deepinfra/fp8
+  allow_fallbacks: false
+  max_context_size: 1048576
