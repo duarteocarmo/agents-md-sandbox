@@ -1,7 +1,7 @@
-# agents-md-analysis
+# Agents.md analysis
 
-Benchmark whether an `AGENTS.md` changes coding agent performance on Terminal-Bench
-2.0 with Pi on Modal sandboxes.
+Does your `AGENTS.md` affect the performance of your coding agent? A benchmark using
+Terminal-Bench 2.0 with Pi on Modal sandboxes.
 
 ## Quickstart
 
