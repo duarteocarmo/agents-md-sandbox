@@ -2,8 +2,7 @@ default: help
 
 JSCPD ?= npx --yes jscpd@5.4.4
 MODEL ?=
-CONDITION ?=
-AGENTS_MD ?=
+AGENTSMD ?=
 TASKS ?=
 LIMIT ?=
 MAX_SAMPLES ?=
@@ -40,12 +39,11 @@ test: # Run pytest test suite
 	uv run --locked pytest -q
 
 .PHONY: run
-run: # Run Terminal-Bench 2.0 with Pi on Modal (MODEL=... CONDITION=... LIMIT=... TASKS=... TIMEOUT=...)
+run: # Run Terminal-Bench 2.0 with Pi on Modal (MODEL=... AGENTSMD=... LIMIT=... TASKS=... TIMEOUT=...)
 	@set -a; [ ! -f .envrc ] || . ./.envrc; set +a; \
 	uv run --locked python -m agents_md_analysis.run \
 		$(if $(MODEL),--model $(MODEL)) \
-		$(if $(CONDITION),--condition $(CONDITION)) \
-		$(if $(AGENTS_MD),--agents-md $(AGENTS_MD)) \
+		$(if $(AGENTSMD),--agents-md $(AGENTSMD)) \
 		$(if $(TASKS),--task-names $(TASKS)) \
 		$(if $(LIMIT),--limit $(LIMIT)) \
 		$(if $(MAX_SAMPLES),--max-samples $(MAX_SAMPLES)) \

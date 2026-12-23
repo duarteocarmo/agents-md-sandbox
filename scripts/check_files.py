@@ -100,7 +100,7 @@ def check_file(*, path: Path, policy: PolicyConfig) -> list[str]:
         errors.append(f"{path}: {line_count} lines exceeds max {policy.max_file_lines}")
     if path.suffix == ".py":
         errors.extend(check_python_source(path=path, source=data.decode(), policy=policy))
-    if path.suffix == ".md":
+    if path.suffix == ".md" and Path("prompts") not in path.parents:
         errors.extend(check_markdown_source(path=path, source=data.decode(), policy=policy))
     return errors
 

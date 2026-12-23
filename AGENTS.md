@@ -2,7 +2,8 @@
 
 - Run `make help` first and use `Makefile` targets for every operation.
 - Run `make format`, `make check`, and `make test` after changes.
-- Keep models, conditions, benchmark settings, and limits in `configs/*.yaml`.
+- Keep models, benchmark settings, and limits in `configs/*.yaml`, and `AGENTS.md`
+  variants in `prompts/`.
 - Do not add Python comments or module-level file header docstrings.
 - Keep all source files under the line limit in `configs/policy.yaml`.
 - Keep Markdown files short and free of long paragraphs; `rumdl` lints them.

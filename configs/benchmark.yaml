@@ -3,7 +3,7 @@ terminal_bench_ref: sha256:c6fc2e2382c1dbae99b2d5ecd2f4f4a60c3c01e0d84642d69b4af
 pi_version: 1.4.0
 sandbox_env_name: modal
 default_model: glm-5.3-flash
-default_condition: baseline
+prompts_dir: prompts
 max_samples: 32
 model_attempt_timeout: 600
 retry_on_error: 1

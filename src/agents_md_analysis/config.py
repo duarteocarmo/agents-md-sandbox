@@ -18,7 +18,7 @@ class BenchmarkConfig(BaseModel):
     pi_version: str
     sandbox_env_name: str
     default_model: str
-    default_condition: str
+    prompts_dir: str
     max_samples: int
     model_attempt_timeout: int
     retry_on_error: int
@@ -36,14 +36,6 @@ class ModelConfig(BaseModel):
     provider: str
     allow_fallbacks: bool = False
     max_context_size: int | None = None
-
-
-class ConditionConfig(BaseModel):
-    """Named AGENTS.md experiment condition."""
-
-    model_config = ConfigDict(frozen=True)
-
-    agents_md: str | None = None
 
 
 class PolicyConfig(BaseModel):
@@ -66,7 +58,6 @@ class AppConfig(BaseModel):
     repo_root: Path
     benchmark: BenchmarkConfig
     models: dict[str, ModelConfig]
-    conditions: dict[str, ConditionConfig]
 
 
 def load_yaml_mapping(*, path: Path) -> dict[str, object]:
@@ -85,7 +76,7 @@ def load_policy_config(*, repo_root: Path = REPO_ROOT) -> PolicyConfig:
 
 
 def load_app_config(*, repo_root: Path = REPO_ROOT) -> AppConfig:
-    """Load benchmark, model, and condition configs from configs/."""
+    """Load benchmark and model configs from configs/."""
     configs_dir = repo_root / "configs"
     benchmark = BenchmarkConfig.model_validate(
         load_yaml_mapping(path=configs_dir / "benchmark.yaml"),
@@ -94,32 +85,28 @@ def load_app_config(*, repo_root: Path = REPO_ROOT) -> AppConfig:
         key: ModelConfig.model_validate(value)
         for key, value in load_yaml_mapping(path=configs_dir / "models.yaml").items()
     }
-    conditions = {
-        key: ConditionConfig.model_validate(value)
-        for key, value in load_yaml_mapping(path=configs_dir / "conditions.yaml").items()
-    }
     return AppConfig(
         repo_root=repo_root,
         benchmark=benchmark,
         models=models,
-        conditions=conditions,
     )
 
 
-def resolve_condition(
-    *,
-    config: AppConfig,
-    condition: str | None,
-    agents_md: Path | None,
-) -> tuple[str, Path | None]:
-    """Resolve the condition label and optional AGENTS.md path."""
-    if condition is not None and agents_md is not None:
-        message = "Pass either --condition or --agents-md, not both"
+def list_prompt_names(*, config: AppConfig) -> list[str]:
+    """Return sorted prompt names discovered in prompts/*.md."""
+    prompts_dir = config.repo_root / config.benchmark.prompts_dir
+    if not prompts_dir.is_dir():
+        return []
+    return sorted(path.stem for path in prompts_dir.glob("*.md"))
+
+
+def resolve_agents_md(*, config: AppConfig, name: str | None) -> tuple[str, Path | None]:
+    """Resolve an optional prompt name from prompts/ to (label, path)."""
+    if name is None or name == "":
+        return "no-agents-md", None
+    prompt_path = config.repo_root / config.benchmark.prompts_dir / f"{name}.md"
+    if not prompt_path.is_file():
+        available = ", ".join(list_prompt_names(config=config))
+        message = f"Unknown prompt '{name}'; expected one of: {available}"
         raise ValueError(message)
-    if agents_md is not None:
-        return agents_md.stem, agents_md
-    name = condition or config.benchmark.default_condition
-    entry = config.conditions[name]
-    if entry.agents_md is None:
-        return name, None
-    return name, config.repo_root / entry.agents_md
+    return name, prompt_path

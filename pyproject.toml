@@ -65,7 +65,7 @@ ignore_names = ["cpus", "mem_limit"]
 
 [tool.rumdl.global]
 enable = ["ALL"]
-exclude = [".agents/skills/modal"]
+exclude = [".agents/skills/modal", "prompts"]
 
 [tool.rumdl.MD013]
 line-length = 88

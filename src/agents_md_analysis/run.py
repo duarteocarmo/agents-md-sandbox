@@ -1,11 +1,15 @@
 import argparse
 import hashlib
-from pathlib import Path
 
 from inspect_ai import eval as inspect_eval
 from inspect_ai.model import GenerateConfig, get_model
 
-from agents_md_analysis.config import AppConfig, load_app_config, resolve_condition
+from agents_md_analysis.config import (
+    AppConfig,
+    list_prompt_names,
+    load_app_config,
+    resolve_agents_md,
+)
 from agents_md_analysis.tasks import terminal_bench
 
 
@@ -18,11 +22,10 @@ def build_parser(*, config: AppConfig) -> argparse.ArgumentParser:
         default=config.benchmark.default_model,
     )
     parser.add_argument(
-        "--condition",
-        choices=sorted(config.conditions),
+        "--agents-md",
+        choices=list_prompt_names(config=config),
         default=None,
     )
-    parser.add_argument("--agents-md", type=Path, default=None)
     parser.add_argument("--task-names", nargs="+", default=None)
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument(
@@ -39,11 +42,7 @@ def main() -> None:
     config = load_app_config()
     args = build_parser(config=config).parse_args()
     model_config = config.models[args.model]
-    condition, agents_md_path = resolve_condition(
-        config=config,
-        condition=args.condition,
-        agents_md=args.agents_md,
-    )
+    label, agents_md_path = resolve_agents_md(config=config, name=args.agents_md)
     agents_md = agents_md_path.read_text(encoding="utf-8") if agents_md_path else None
     agents_md_sha256 = (
         hashlib.sha256(agents_md.encode()).hexdigest() if agents_md is not None else None
@@ -65,14 +64,14 @@ def main() -> None:
                 "allow_fallbacks": model_config.allow_fallbacks,
             },
         ),
-        log_dir=str(log_dir / args.model / condition),
+        log_dir=str(log_dir / args.model / label),
         max_samples=args.max_samples,
         max_connections=args.max_samples,
         limit=args.limit,
         sample_shuffle=args.limit is not None or None,
         retry_on_error=config.benchmark.retry_on_error,
         fail_on_error=config.benchmark.fail_on_error,
-        tags=[condition],
+        tags=[label],
         metadata={
             "agents_md_path": str(agents_md_path) if agents_md_path else None,
             "agents_md_sha256": agents_md_sha256,
