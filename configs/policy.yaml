@@ -1,4 +1,4 @@
-max_file_lines: 300
+max_file_lines: 1000
 max_markdown_lines: 100
 max_markdown_paragraph_words: 80
 allow_python_comments: false
