@@ -7,7 +7,7 @@ requires-python = ">=3.12"
 dependencies = [
     "inspect-harbor>=1.0",
     "inspect-sandboxes>=0.6.1",
-    "inspect-swe",
+    "inspect-swe>=0.3.5",
     "modal>=1.5,<1.6",
     "openai>=3.37.0",
     "pydantic>=2.12.0",
@@ -30,9 +30,6 @@ dev = [
 
 [tool.uv]
 exclude-newer = "2 weeks"
-
-[tool.uv.sources]
-inspect-swe = { git = "https://github.com/duarteocarmo/inspect_swe.git", rev = "a6b8b1657d7ff0ee17fe78cb440a40dde14033d4" }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -68,6 +65,7 @@ ignore_names = ["cpus", "mem_limit"]
 
 [tool.rumdl.global]
 enable = ["ALL"]
+exclude = [".agents/skills/modal"]
 
 [tool.rumdl.MD013]
 line-length = 88

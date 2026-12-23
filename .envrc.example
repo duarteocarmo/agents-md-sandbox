@@ -1,0 +1,3 @@
+export OPENROUTER_API_KEY="your-openrouter-api-key"
+export MODAL_TOKEN_ID="your-modal-token-id"
+export MODAL_TOKEN_SECRET="your-modal-token-secret"
